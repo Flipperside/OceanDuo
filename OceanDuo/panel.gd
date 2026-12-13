@@ -416,6 +416,10 @@ func status(msg: String) -> void:
 
 # Only accept catalog IDs, never peer-supplied display strings. Keep the latest
 # level or batch count visible through rapid clicks, even while the shop is open.
+# Keep receipts in the mod language without changing the game's locale.
+func _item_name(key: String) -> String:
+	return str(I18n.STR.get("ru", {}).get(key, I18n.t(key)))
+
 func purchased(kind: String, key, count: int) -> void:
 	if count < 1 or count > 100000:
 		return
@@ -429,15 +433,15 @@ func purchased(kind: String, key, count: int) -> void:
 		"up":
 			if not (key is String) or not Game.UPS.has(key):
 				return
-			title = "Куплено улучшение «%s»" % I18n.t("up_" + key)
+			title = "Куплено улучшение «%s»" % _item_name("up_" + key)
 		"tool":
 			if not (key is int) or key < 0 or key >= Game.TOOLS.size():
 				return
-			title = "Куплен инструмент «%s»" % I18n.t("t_" + str(Game.TOOLS[key]["id"]))
+			title = "Куплен инструмент «%s»" % _item_name("t_" + str(Game.TOOLS[key]["id"]))
 		"gen":
 			if not (key is int) or key < 0 or key >= Game.GENS.size():
 				return
-			title = "Куплен помощник «%s»" % I18n.t("g_" + str(Game.GENS[key]["id"]))
+			title = "Куплен помощник «%s»" % _item_name("g_" + str(Game.GENS[key]["id"]))
 		_:
 			return
 	var now = Time.get_ticks_msec()

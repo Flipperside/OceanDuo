@@ -135,11 +135,30 @@ static class OceanSetup
         return "; Ocean Duo "+version+" / Drink the Ocean"+(version=="2.0" ? "" : " 0.5.3")+"\n[autoload]\nDuo=\"*"+entry+"\"\n";
     }
 
+    // Published 2.0 scripts. The build also supplies the matching sibling locale.
+    static readonly Dictionary<string,string> Original20 = new Dictionary<string,string> {
+        { "beyond", "E76104A0E5ECC30ADFA0B11F9C7DE180C0F1BCD2F8ACB19BC058011D65F3FE9D" },
+        { "buddy", "8D63DFCF025C94BAE95B96E597365F6C2EBA2F815FAD82BCFD28990AFDA5C8FB" },
+        { "crew", "16CD43D2479B00D6E2F54794D51BDF904AB48FD4A5D0F2BE7EE99093DB3CEAA1" },
+        { "duo", "C701D84F6C55CEEDEC2CFF69F3F35A19A910DF7657028DF770DC4B37F09554E1" },
+        { "game", "AE58DDA98E690D50751E9A9A424DD1E25DD83E4074654D5820D2B79B4A9992BD" },
+        { "gate", "FF41CC0523F70393C82178D52B8C5DDBCCEDCFA6161534EACE1E393732D70BBA" },
+        { "items", "5D9663AC49151A8D4B8E51B48B285EF1D75E40B84453A850F541F517D481FBC3" },
+        { "link", "AC479CF234C5137A0E582135A1C228E35B481877ED1A387D9C0840254BBEC5FF" },
+        { "panel", "6820176BFE647D125140E7024C853E39014F5B59D7CB8EEC68461DDD2C71F652" },
+        { "shared", "38A34A1EDFB145F1B4D6065241995704E32D4DFCC7A57C208D8E6EF410DDFF74" },
+        { "spectacle", "9811F140760DEAE0A9630859D4AC3722F714543C3821BD2B29D34D67B150348D" },
+        { "steam", "C03AAFF6EBA77DF5B93F149C47C80749146013938389ADC2F3B41ABC57397002" },
+        { "storm", "26FBE7EDAA0386523A20E31ECB9B4024A649CEE54694D79A71CF344F9257D2FE" },
+    };
+
     static bool IsLegacyFile(string path,string part)
     {
-        if ((!Legacy.ContainsKey(part) && !Previous.ContainsKey(part) && !V12.ContainsKey(part) && !V13.ContainsKey(part) && !V14.ContainsKey(part)) || !File.Exists(path)) return false;
+        if (!File.Exists(path)) return false;
         string digest = Hash(path);
-        return (V14.ContainsKey(part) && digest==V14[part]) ||
+        return (OtherLanguage.Files.ContainsKey(part) && digest==OtherLanguage.Files[part]) ||
+               (Original20.ContainsKey(part) && digest==Original20[part]) ||
+               (V14.ContainsKey(part) && digest==V14[part]) ||
                (V13.ContainsKey(part) && digest==V13[part]) ||
                (V12.ContainsKey(part) && digest==V12[part]) ||
                (Legacy.ContainsKey(part) && digest==Legacy[part]) ||
@@ -364,7 +383,7 @@ sealed class OceanWindow : Form
         ActionButton("Удалить мод",326,238,285,49,Mint,delegate { Run(true); });
         message.SetBounds(29,306,579,92);
         message.ForeColor = Color.White;
-        message.Text = "Закройте игру. Можно обновить 1.0–1.4 без удаления. При запуске мод определит совместимость с игрой. У всех должны совпадать версии игры и мода.";
+        message.Text = "Закройте игру. Версии игры и мода должны совпадать. RU и EN могут играть вместе. Мод проверит совместимость при запуске.";
         Controls.Add(message);
         try { path.Text=OceanSetup.FindGame(); }
         catch { message.Text = "Нажмите «Обзор» и найдите файл игры в библиотеке Steam."; }

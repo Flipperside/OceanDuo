@@ -3,8 +3,7 @@ extends Node3D
 # spawning controllers or changing generator IDs, population or yield.
 const STOCK = {0:"crab",1:"pelican",2:"camel",5:"whale"}
 const FILES = {0:"burger",1:"pigeon",2:"banana",5:"duck"}
-const RU = {0:"Бургермобиль",1:"Голубь-курьер",2:"Диско-банан",5:"Мегаутка"}
-const EN = {0:"Burger Buggy",1:"Courier Pigeon",2:"Disco Banana",5:"Mega Duck"}
+const NAMES = {0:"Бургермобиль",1:"Голубь-курьер",2:"Диско-банан",5:"Мегаутка"}
 const BILL = {0:Vector2(0.69,0.026),1:Vector2(1.663,1.42),2:Vector2(3.095,2.926)}
 var helpers
 var models = {}
@@ -35,7 +34,7 @@ func setup(h, hud, model_script) -> void:
 		models[tier] = parts
 		var key = "g_"+STOCK[tier]
 		for language in I18n.STR:
-			I18n.STR[language][key] = RU[tier] if str(language).begins_with("ru") else EN[tier]
+			I18n.STR[language][key] = NAMES[tier]
 		if hud != null:
 			var texture = _icon(tier)
 			if texture != null:

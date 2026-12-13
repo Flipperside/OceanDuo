@@ -108,7 +108,7 @@ func _ready() -> void:
 		add_child(api)
 		set_process_input(false)
 	else:
-		push_warning("[Ocean Duo] " + reason + ". Single-player remains available.")
+		push_warning("[Ocean Duo] " + reason + ". Одиночная игра доступна.")
 
 func _input(event: InputEvent) -> void:
 	if api == null and event is InputEventKey and event.keycode == KEY_F8 and event.pressed and not event.echo:

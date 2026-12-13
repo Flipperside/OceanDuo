@@ -1,0 +1,142 @@
+OCEAN DUO 2.0 EN  /  Drink the Ocean
+Unofficial online co-op for 2–4 players on Steam, Windows x64
+https://github.com/Flipperside/OceanDuo
+
+BEFORE YOU START
+
+This experimental build has not been playtested or tested on four PCs.
+Back up your saves first. The installer is unsigned. No game files, keys
+or saves are included. Everyone needs their own Steam copy and matching
+game and mod versions. RU and EN can play together. To change the mod
+language, close the game and run the other installer. The base game has
+its own language setting.
+
+SETUP AND STEAM FRIENDS
+
+1. Close the game. Extract the entire ZIP. Open OceanDuo-Setup.exe from
+   the extracted folder and click Install / Update. If needed, use Browse
+   to select DrinkTheOcean.exe. In Steam, right-click the game, then
+   choose Manage > Browse local files to locate it. No need to remove
+   versions 1.0–1.4 or the original 2.0 first.
+2. Launch from Steam. In the main menu, press F8 and choose Steam friends.
+   Guests must be friends with the host. The host selects each friend
+   and clicks + Guest, up to three guests. Click a name to remove it.
+   For two players, the host can simply select one friend.
+3. The host picks one of three slots and clicks Create world or Continue
+   world. An empty slot can start from an independent copy of a solo save.
+4. Once the host loads in, each guest selects only the host and clicks
+   Join. Guests do not pick a save slot. No invites are sent automatically.
+5. Press F8 to see the roster. A star marks the host. Guests have distinct
+   colors and name tags. Step apart if a nearby avatar is hidden.
+
+SAVES AND UPDATES
+
+The host keeps the world and must stay connected. Autosave is enabled.
+To stop, the host presses F8 > Save world and quit. Next time, the same
+host adds guests, picks the same slot and clicks Continue world.
+If disconnected, click Reconnect while the host is still playing.
+If the host restarted, restart your game and use F8 again.
+For solo play, restart the game and play without opening F8.
+
+Close the game and back up this entire folder, including its Steam ID
+or local subfolder, before updating:
+%APPDATA%\Godot\app_userdata\Drink the Ocean\OceanDuo\
+
+When upgrading from 1.x, let the original guest join first to inherit
+their old position and stomach contents. Each guest then has a separate
+profile. LAN and Steam use different guest IDs.
+
+The mod checks game functions at startup and handles known API differences
+in 0.5.3–0.5.5. Compatible patches do not require reinstallation if the mod
+files remain intact. Press F8 for details if the loader disables the mod.
+Changes to game behavior or save formats can go undetected. Compatibility
+with future versions is not guaranteed. No background downloads or installs.
+
+SHARED PROGRESS
+
+Everyone moves, swims, drinks and empties their stomach independently.
+Capacity upgrades and other purchases apply to everyone immediately.
+The team shares money, ocean level, tools, helpers, ingots, quests,
+resources, repairs and collections. Helper income is counted once.
+Anyone can spend money without host approval. Simultaneous purchases of
+one level are charged once. The host resolves competing purchases.
+Anyone can start smelting, which resets the run for everyone. The entire
+team receives the ingots and multiplier. Play with people you trust.
+Floating items, bubbles, effects, helper movement and cutscenes may vary.
+Income and permanent rewards are shared. Players do not collide. Steam
+achievements, statistics and leaderboard submissions are disabled in co-op.
+
+CONNECTION HELP AND LAN
+
+Check game and mod versions, Steam friendships and the host's guest list.
+If Steam is unavailable, launch through the Steam library. Alternatively,
+use a trusted local or virtual network.
+1. Host selects F8 > LAN, chooses the shared network IPv4 address and
+   opens the world. The address 127.0.0.1 only works on the same PC.
+2. Host presses F8 > Copy connection code. Share it only with guests.
+   It contains the address, port and session key.
+3. Guests open F8 > LAN, paste the full code and click Join. Each new
+   session has a new code. LAN traffic is authenticated but unencrypted.
+   Do not expose the port to the public internet.
+
+SIX EXTRA SHOP ITEMS
+
+In co-op, scroll to the end of each shop tab. Buy each branch in order.
+Each tier is purchased once per run and saved with the world. Smelting
+or entering a new ocean resets these tiers along with ordinary upgrades.
+
+Buy at least one Multiverse Straw to unlock three helpers. Prices are
+relative to the first straw with the same discounts. Output is measured
+in base straws before quantity bonuses.
+
+Helper             Price       Extra automatic output
+Quasar Siphon       10x           32 straws
+Time Rift          100x          384 straws
+The Big Gulp      1000x         4608 straws
+
+All three work together for 5024 straws of extra output before income
+and training multipliers. They drain the ocean. Watch for a quasar,
+a clock and a cosmic mouth above the water.
+
+After the Lake, buy the Saturn Cup (4x the Lake sip), Galaxy Mug (16x)
+and Infinity Goblet (64x). Each replaces the previous item. Multipliers
+do not stack. The compact shop shows the next tier. Normal pricing and
+discount rules apply. Sips are limited by remaining water and free stomach
+space. You see your current drinkware in first person.
+
+WORLD EFFECTS AND HELPERS
+
+Tornadoes have spirals, foam, spray and lightning. Glowing arcs circle
+black holes and rings rise through UFO beams. Drones replace gulls and
+delivery birds. A delivery drone crashes with a harmless explosion, spray
+or dust, leaving the usual chest or special reward. Delivery paths and
+timing are local and may differ between players.
+
+In co-op, crabs become Burger Buggies, pelicans become Courier Pigeons,
+camels become Disco Bananas and whales become Mega Ducks. This applies to
+existing hires too. Beach crabs change after hiring. Shop icons and names
+change while prices, routes, sounds and output stay the same.
+To replace the sun's grin, put a square transparent PNG in
+OceanDuo\skins\sun.png beside the game executable. Remove it to restore
+the built-in face.
+
+CUSTOM MODELS
+
+Close the game and create OceanDuo\skins beside DrinkTheOcean.exe.
+Use host.glb, guest.glb, guest2.glb and guest3.glb for the four players.
+Use self-contained GLB 2.0 models with embedded geometry and textures,
+up to 32 MiB each. Exclude external references, cameras, lights and
+physics. Use +Y up, -Z forward. Height adjusts automatically. Optional
+animation names are Idle, Walk, Swim and Drink. If importing fails or
+is unavailable, the built-in model is used. Skins are local. Copy them
+to every PC for matching visuals. Remove custom skins and restart to
+restore defaults. Leave captain.glb and coral.glb unchanged.
+
+REMOVAL
+
+Close the game and click Uninstall mod in the installer. Saves remain.
+The mod adds override.cfg and OceanDuo beside the game executable.
+It leaves the game EXE, DLLs and solo saves intact. If a patch prevents
+startup, uninstall the mod. To disable manually, rename override.cfg only
+if its first line identifies Ocean Duo. Uninstall before moving the game
+between Steam libraries, then reinstall at the new location.
